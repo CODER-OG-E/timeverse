@@ -1,0 +1,113 @@
+
+.account-menu {
+  position: relative;
+  display: flex;
+  align-items: center;
+  margin-left: 12px;
+  z-index: 1000;
+}
+
+.account-avatar {
+  width: 42px;
+  height: 42px;
+  border: none;
+  border-radius: 50%;
+  background: #dc554b;
+  color: white;
+  font-size: 14px;
+  font-weight: 700;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.account-avatar:hover {
+  filter: brightness(1.12);
+}
+
+.account-menu-backdrop {
+  position: fixed;
+  inset: 0;
+  z-index: 1;
+  background: transparent !important;
+  border: none !important;
+  padding: 0;
+  margin: 0;
+}
+
+.account-dropdown {
+  position: absolute;
+  top: 54px;
+  right: 0;
+  width: 290px;
+  padding: 12px;
+  background: #111827;
+  border: 1px solid #334155;
+  border-radius: 14px;
+  box-shadow: 0 12px 35px rgba(0, 0, 0, 0.4);
+  z-index: 2;
+  text-align: left;
+}
+
+.account-user-info {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 10px 6px;
+  min-width: 0;
+}
+
+.account-user-info > div:last-child {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+  gap: 4px;
+}
+
+.account-user-info strong {
+  color: white;
+  font-size: 14px;
+}
+
+.account-user-info span {
+  color: #aab4c5;
+  font-size: 12px;
+  overflow-wrap: anywhere;
+}
+
+.account-user-info small {
+  color: #a78bfa;
+  font-size: 12px;
+}
+
+.account-avatar-large {
+  flex-shrink: 0;
+  width: 46px;
+  height: 46px;
+}
+
+.account-divider {
+  height: 1px;
+  background: #334155;
+  margin: 8px 0;
+}
+
+.account-dropdown > button:not(.account-menu-backdrop) {
+  width: 100%;
+  padding: 11px;
+  text-align: left;
+  color: #e5e7eb;
+  background: transparent;
+  border: none;
+  border-radius: 8px;
+  cursor: pointer;
+}
+
+.account-dropdown > button:hover {
+  background: #1f2937;
+}
+
+.account-dropdown > .account-signout {
+  color: #f87171;
+}

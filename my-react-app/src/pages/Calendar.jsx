@@ -3,6 +3,7 @@ import AnimationSettings from "../AnimationSettings.jsx";
 import { useState, useEffect } from "react";
 import { useSearchParams, useNavigate, useLocation } from "react-router-dom";
 import "./Calendar.css";
+import PageNavigation from "../components/PageNavigation";
 
 const months = [
   "January", "February", "March", "April",
@@ -148,30 +149,7 @@ async function travelThroughTime() {
 
       {/* NAVIGATION */}
 
-      <nav className="calendar-nav">
-  <a href="/" className="calendar-logo">
-    TIME<span>VERSE</span>
-  </a>
-
-  <div className="calendar-nav-links">
-  <button onClick={() => navigate("/")}>
-    Home
-  </button>
-
-  <button onClick={() => navigate("/ai")}>
-    TIMEVERSE AI
-  </button>
-
-  <button
-    className="active-page"
-    onClick={() => navigate("/calendar")}
-  >
-    Calendar Explorer
-  </button>
-</div>
-
-<AnimationSettings />
-</nav>
+      <PageNavigation activePage="calendar" />
 
       {/* HERO */}
 

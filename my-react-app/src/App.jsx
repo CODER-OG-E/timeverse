@@ -3,7 +3,12 @@ import AnimationSettings from "./AnimationSettings.jsx";
 import { useState } from "react";
 import { useLocation, useNavigate } from "react-router-dom";
 import Calendar from "./pages/Calendar";
+import Festivals from "./pages/Festivals";
 import "./App.css";
+import Login from "./auth/Login.jsx";
+import AccountMenu from "./components/AccountMenu.jsx";
+import Dashboard from "./pages/Dashboard";
+import PageNavigation from "./components/PageNavigation";
 
 const categories = [
   { icon: "🏢", name: "Companies", description: "Explore the history of companies and brands." },
@@ -40,9 +45,23 @@ const [aiLoading, setAiLoading] = useState(false);
 const [aiError, setAiError] = useState("");
 
 
+if (location.pathname === "/login") {
+  return <Login />;
+}
+
+if (location.pathname === "/organise") {
+  return <Dashboard />;
+}
+
+if (location.pathname === "/festivals") {
+  return <Festivals />;
+}
+
 if (location.pathname === "/calendar") {
   return <Calendar />;
 }
+
+
 
 if (location.pathname === "/ai") {
   return (
@@ -53,21 +72,10 @@ if (location.pathname === "/ai") {
   </h1>
 
 
-<div className="page-nav-links">
-  <button onClick={() => navigate("/")}>
-    Home
-  </button>
-
-  <button className="active-page" onClick={() => navigate("/ai")}>
-    TIMEVERSE AI
-  </button>
-
-  <button onClick={() => navigate("/calendar")}>
-    Calendar Explorer
-  </button>
-</div>
+<PageNavigation activePage="home" />
 
 <AnimationSettings />
+<AccountMenu />
 </nav>
 
 
@@ -220,20 +228,9 @@ if (location.pathname === "/ai") {
       <nav className="navbar">
         <h1>TIME<span>VERSE</span></h1>
         
-<div className="page-nav-links">
-  <button className="active-page" onClick={() => navigate("/")}>
-    Home
-  </button>
-
-  <button onClick={() => navigate("/ai")}>
-    TIMEVERSE AI
-  </button>
-
-  <button onClick={() => navigate("/calendar")}>
-    Calendar Explorer
-  </button>
-</div>
+<PageNavigation activePage="ai" />
 <AnimationSettings />
+<AccountMenu />
       </nav>
 
       <section className="hero">
